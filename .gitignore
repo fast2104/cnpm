@@ -1,8 +1,43 @@
-node_modules/
+# Python build output
+build/
 dist/
+out/
+release/
+debug/
+coverage/
+htmlcov/
+site/
+bin/
+obj/
+target/
+
+# Python caches / virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.venv/
+venv/
+env/
+ENV/
+pip-wheel-metadata/
+.eggs/
+*.egg-info/
+
+# Environment files
 .env
-npm-debug.log
+.env.*
+
+# Logs
+*.log
+
+# Database
+*.db
+
+# OS / editor files
 .DS_Store
 .vscode/
 .idea/
-*.log
