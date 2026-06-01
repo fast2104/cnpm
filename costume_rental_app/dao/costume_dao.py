@@ -1,3 +1,5 @@
+import sqlite3
+
 from costume_rental_app.dao.base_dao import BaseDAO
 from costume_rental_app.models.costume import Costume
 
@@ -9,9 +11,18 @@ class CostumeDAO(BaseDAO):
             INSERT INTO costumes(code, name, model, genre, color, price)
             VALUES (?, ?, ?, ?, ?, ?)
             """,
-            (costume.code, costume.name, costume.model, costume.genre, costume.color, costume.price),
+            (
+                costume.code,
+                costume.name,
+                costume.model,
+                costume.genre,
+                costume.color,
+                costume.price,
+            ),
         )
         self.connection.commit()
+        if cursor.lastrowid is None:
+            raise RuntimeError("Failed to create costume: missing lastrowid")
         return int(cursor.lastrowid)
 
     def update(self, costume: Costume) -> None:
@@ -21,7 +32,15 @@ class CostumeDAO(BaseDAO):
             SET code = ?, name = ?, model = ?, genre = ?, color = ?, price = ?
             WHERE id = ?
             """,
-            (costume.code, costume.name, costume.model, costume.genre, costume.color, costume.price, costume.id),
+            (
+                costume.code,
+                costume.name,
+                costume.model,
+                costume.genre,
+                costume.color,
+                costume.price,
+                costume.id,
+            ),
         )
         self.connection.commit()
 
@@ -30,7 +49,9 @@ class CostumeDAO(BaseDAO):
         self.connection.commit()
 
     def find_by_id(self, costume_id: int) -> Costume | None:
-        row = self.connection.execute("SELECT * FROM costumes WHERE id = ?", (costume_id,)).fetchone()
+        row = self.connection.execute(
+            "SELECT * FROM costumes WHERE id = ?", (costume_id,)
+        ).fetchone()
         return self._map_costume(row) if row else None
 
     def find_all(self) -> list[Costume]:
@@ -50,7 +71,7 @@ class CostumeDAO(BaseDAO):
         return [self._map_costume(row) for row in rows]
 
     @staticmethod
-    def _map_costume(row: object) -> Costume:
+    def _map_costume(row: sqlite3.Row) -> Costume:
         return Costume(
             id=row["id"],
             code=row["code"],

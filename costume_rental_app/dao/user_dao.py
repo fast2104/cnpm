@@ -1,3 +1,5 @@
+import sqlite3
+
 from costume_rental_app.dao.base_dao import BaseDAO
 from costume_rental_app.models.user import User
 
@@ -24,10 +26,12 @@ class UserDAO(BaseDAO):
             (user.account, user.password, user.role, cursor.lastrowid),
         )
         self.connection.commit()
+        if cursor.lastrowid is None:
+            raise RuntimeError("Failed to create user: missing lastrowid")
         return int(cursor.lastrowid)
 
     @staticmethod
-    def _map_user(row: object) -> User:
+    def _map_user(row: sqlite3.Row) -> User:
         return User(
             id=row["id"],
             account=row["account"],
