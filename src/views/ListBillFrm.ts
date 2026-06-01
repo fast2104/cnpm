@@ -55,7 +55,8 @@ export class ListBillFrm extends BaseView {
             </table>
           </div>
         </main>
-      `
+      `,
+      true
     );
     this.element.querySelectorAll<HTMLButtonElement>("[data-bill-id]").forEach((button) => {
       button.addEventListener("click", () => {

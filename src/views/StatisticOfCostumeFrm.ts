@@ -64,7 +64,8 @@ export class StatisticOfCostumeFrm extends BaseView {
             </table>
           </div>
         </main>
-      `
+      `,
+      true
     );
     this.bindEvents();
     return this.element;

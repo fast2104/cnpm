@@ -23,7 +23,9 @@ body {
 }
 
 button,
-input {
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -126,6 +128,21 @@ button {
   font-weight: 700;
 }
 
+.header-action {
+  position: absolute;
+  left: 15px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: white;
+  background: transparent;
+  font-size: 12px;
+}
+
+.header-action:hover,
+.header-action:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+}
+
 .home-body {
   min-height: 522px;
   display: flex;
@@ -133,7 +150,14 @@ button {
   justify-content: center;
 }
 
-.home-button {
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.module-button {
+  min-height: 48px;
   padding: 12px 32px;
   font-weight: 600;
 }
@@ -159,6 +183,54 @@ button {
 
 .filter-field .text-field {
   width: 150px;
+}
+
+.management-form {
+  margin: 0 0 20px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: #fbf9fe;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+  gap: 13px 16px;
+}
+
+.field-stack {
+  display: grid;
+  gap: 6px;
+  color: var(--primary);
+  font-size: 12px;
+}
+
+.field-stack input,
+.field-stack select,
+.field-stack textarea {
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: #fff;
+}
+
+.field-stack textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.status-message {
+  min-height: 18px;
+  color: var(--primary-dark);
+  font-size: 12px;
 }
 
 .filter-error {
@@ -252,6 +324,11 @@ button {
 
   .filter-form {
     flex-wrap: wrap;
+  }
+
+  .module-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
   }
 
   .table-frame {

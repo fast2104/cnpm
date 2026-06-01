@@ -44,7 +44,8 @@ export class BillDetailFrm extends BaseView {
             </table>
           </div>
         </main>
-      `
+      `,
+      true
     );
     return this.element;
   }

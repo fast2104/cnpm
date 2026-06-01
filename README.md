@@ -1,6 +1,6 @@
 # Costume Rental Management - Statistics of Costumes
 
-Ứng dụng web TypeScript triển khai module **Statistics of costumes** theo báo cáo thiết kế được cung cấp. Giao diện giữ đúng hướng tối giản của mockup: năm màn hình `LOGIN`, `Home`, `Statistic of Costume`, `List Bills` và `Bill`, với thanh tiêu đề tím và bảng dữ liệu đơn giản.
+Ứng dụng web TypeScript triển khai hệ thống **Costume Rental Management** theo hướng mở rộng từ báo cáo thiết kế ban đầu. Giao diện vẫn giữ kiểu tối giản của mockup: màn hình trắng, thanh tiêu đề tím, bảng dữ liệu đơn giản và các form quản lý trực tiếp.
 
 ## Chạy ứng dụng
 
@@ -36,17 +36,18 @@ npm.cmd run typecheck
 ## Luồng chức năng
 
 1. Đăng nhập tài khoản store manager.
-2. Chọn `Statistics of costumes`.
-3. Nhập `Start date` và `End date` theo định dạng `dd/mm/yyyy`, ví dụ `01/01/2024` đến `31/12/2024`.
-4. Sắp xếp giảm dần theo `Number of rents` hoặc `Total amount collected`.
-5. Nhấn mã trang phục để xem danh sách hóa đơn.
-6. Nhấn tên người thuê để xem chi tiết hóa đơn.
+2. Vào `Customer management` để thêm và xem khách hàng.
+3. Vào `Login management` để thêm và xem tài khoản đăng nhập.
+4. Vào `Costume management` để thêm và xem trang phục.
+5. Vào `Rent costume` để lập phiếu thuê cho một khách hàng và trang phục.
+6. Vào `Return costume` để trả trang phục, ghi tình trạng, phí đền bù và tự tạo hóa đơn.
+7. Vào `Statistics of costumes` để xem thống kê thuê, sắp xếp và xem chi tiết hóa đơn như module ban đầu.
 
 ## Thiết kế OOP
 
 - `src/models/Entities.ts`: entity `User`, `Costume`, `CostumeStat`, `Customer`, `Renting`, `Returning`, `RentedCostume`, `ReturnCostume`, `Collateral`, `Condition`, `Bill`.
-- `src/dao`: các DAO tương ứng các thao tác trong class diagram: `checkLogin()`, `getCostumeStat()`, `getListBill()` và `getBill()`.
-- `src/views`: mỗi cửa sổ trong mockup là một lớp view riêng (`LoginFrm`, `HomeViewFrm`, `StatisticOfCostumeFrm`, `ListBillFrm`, `BillDetailFrm`).
+- `src/dao`: các DAO cho đăng nhập, khách hàng, trang phục, thuê, trả, hóa đơn và thống kê.
+- `src/views`: mỗi màn hình là một lớp view riêng, gồm login, home, quản lý khách, quản lý tài khoản, quản lý trang phục, thuê, trả, thống kê, danh sách hóa đơn và chi tiết hóa đơn.
 - `src/Application.ts`: controller điều hướng và kết nối DAO với các view.
 - `src/data/SeedData.ts`: dữ liệu bảng mẫu trong test plan, tạo thành object graph thay cho cơ sở dữ liệu ngoài.
 - `server.ts`: server tĩnh TypeScript; lệnh chạy sẽ biên dịch nguồn vào `dist/` trước khi mở app.

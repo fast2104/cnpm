@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { BillDAO } from "../src/dao/BillDAO.js";
+import { CostumeDAO } from "../src/dao/CostumeDAO.js";
 import { CostumeStatDAO } from "../src/dao/CostumeStatDAO.js";
+import { CustomerDAO } from "../src/dao/CustomerDAO.js";
+import { RentingDAO } from "../src/dao/RentingDAO.js";
+import { ReturningDAO } from "../src/dao/ReturningDAO.js";
 import { UserDAO } from "../src/dao/UserDAO.js";
 import { SeedData } from "../src/data/SeedData.js";
 import { CostumeStat, User } from "../src/models/Entities.js";
@@ -9,6 +13,10 @@ import { DateFormatter } from "../src/utils/Formatter.js";
 
 class DAOTestSuite {
   private readonly userDAO: UserDAO;
+  private readonly customerDAO: CustomerDAO;
+  private readonly costumeDAO: CostumeDAO;
+  private readonly rentingDAO: RentingDAO;
+  private readonly returningDAO: ReturningDAO;
   private readonly costumeStatDAO: CostumeStatDAO;
   private readonly billDAO: BillDAO;
   private readonly yearStart: Date;
@@ -17,6 +25,10 @@ class DAOTestSuite {
   constructor() {
     const data = SeedData.create();
     this.userDAO = new UserDAO(data.users);
+    this.customerDAO = new CustomerDAO(data.customers);
+    this.costumeDAO = new CostumeDAO(data.costumes);
+    this.rentingDAO = new RentingDAO(data.rentings, data.collaterals);
+    this.returningDAO = new ReturningDAO(data.returnings, data.conditions);
     this.costumeStatDAO = new CostumeStatDAO(data.rentings);
     this.billDAO = new BillDAO(data.bills);
     this.yearStart = this.requiredDate("01/01/2024");
@@ -75,12 +87,103 @@ class DAOTestSuite {
     assert.equal(detail.totalAmount, 300000);
   }
 
+  managesMasterData(): void {
+    const customer = this.customerDAO.create({
+      name: "Le Minh Chau",
+      address: "Dong Da, Ha Noi",
+      telephone: "0900000001",
+      email: "chaule@example.com",
+      identityCardNumber: "0012999999"
+    });
+    assert.equal(this.customerDAO.getById(customer.id)?.name, "Le Minh Chau");
+
+    const costume = this.costumeDAO.create({
+      code: "CT999",
+      name: "Ceremony Dress",
+      model: "CD-2026",
+      genre: "Ceremony",
+      color: "Blue",
+      price: 450000
+    });
+    assert.equal(this.costumeDAO.getById(costume.id)?.code, "CT999");
+
+    const manager = this.userDAO.create({
+      account: "Manager2",
+      password: "manager2",
+      role: "manager",
+      name: "Second Manager"
+    });
+    assert.equal(this.userDAO.checkLogin(new User(0, manager.account, manager.password, manager.role, "")), true);
+  }
+
+  createsRentingReturningAndBillWorkflow(): void {
+    const manager = this.requiredManager();
+    const customer = this.customerDAO.create({
+      name: "Workflow Customer",
+      address: "Cau Giay, Ha Noi",
+      telephone: "0911111111",
+      email: "workflow@example.com",
+      identityCardNumber: "0012111111"
+    });
+    const costume = this.costumeDAO.create({
+      code: "WF001",
+      name: "Workflow Costume",
+      model: "WF-2026",
+      genre: "Modern",
+      color: "Green",
+      price: 250000
+    });
+
+    const renting = this.rentingDAO.createRental({
+      rentalDay: this.requiredDateTimeLocal("2026-06-01T09:00"),
+      note: "New renting from workflow",
+      user: manager,
+      customer,
+      costume,
+      collateralDeposit: 250000,
+      collateralCondition: "Tot"
+    });
+    assert.equal(this.rentingDAO.getActiveRentings().some((item) => item.id === renting.id), true);
+
+    const returning = this.returningDAO.createReturn({
+      returnDay: this.requiredDateTimeLocal("2026-06-02T10:00"),
+      note: "Returned in good condition",
+      user: manager,
+      renting,
+      conditionOfCostume: "Tot",
+      compensationFee: 0
+    });
+    const bill = this.billDAO.createBill(manager, renting, returning);
+
+    assert.equal(bill.totalAmount, 250000);
+    assert.equal(this.rentingDAO.getActiveRentings().some((item) => item.id === renting.id), false);
+    assert.equal(this.billDAO.getBill(bill.id)?.customer.name, "Workflow Customer");
+  }
+
   private requiredDate(value: string): Date {
     const date = DateFormatter.parseDisplayDate(value);
     if (!date) {
       throw new Error(`Invalid test date: ${value}`);
     }
     return date;
+  }
+
+  private requiredDateTimeLocal(value: string): Date {
+    const date = DateFormatter.parseDateTimeLocal(value);
+    if (!date) {
+      throw new Error(`Invalid local test date: ${value}`);
+    }
+    return date;
+  }
+
+  private requiredManager(): User {
+    const user = this.userDAO.getAuthenticatedManager(
+      new User(0, "Storemanager", "manager", "manager", "")
+    );
+    if (!user) {
+      throw new Error("Manager test account was not found.");
+    }
+    return user;
   }
 
   private requiredStatistic(statistics: Map<string, CostumeStat>, code: string): CostumeStat {
@@ -110,4 +213,12 @@ test("CostumeStatDAO includes rentals on boundary dates", () => {
 
 test("BillDAO lists rented costume bills and exposes bill detail", () => {
   new DAOTestSuite().returnsBillsAndTheirCustomerDetails();
+});
+
+test("Management DAOs create customers, costumes, and login accounts", () => {
+  new DAOTestSuite().managesMasterData();
+});
+
+test("Renting and returning workflow creates an active rent, return, and bill", () => {
+  new DAOTestSuite().createsRentingReturningAndBillWorkflow();
 });
