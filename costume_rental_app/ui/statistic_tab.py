@@ -1,6 +1,6 @@
 from datetime import datetime
 import tkinter as tk
-from tkinter import messagebox, ttk
+from tkinter import messagebox, simpledialog, ttk
 
 from tkcalendar import DateEntry
 
@@ -93,4 +93,18 @@ class StatisticTab(BaseTab):
         if not invoice_rows:
             messagebox.showinfo("Invoice", "No invoices in selected period")
             return
-        InvoiceDetailWindow(self, self.invoice_service, invoice_id=invoice_rows[0]["id"])
+        invoice_id = invoice_rows[0]["id"]
+        if len(invoice_rows) > 1:
+            options = ", ".join(str(row["id"]) for row in invoice_rows)
+            picked = simpledialog.askinteger(
+                "Invoice",
+                f"Multiple invoices found ({options}). Enter invoice id:",
+                parent=self,
+            )
+            if picked is None:
+                return
+            if picked not in {row["id"] for row in invoice_rows}:
+                messagebox.showerror("Invoice", "Invoice id is not in selected statistic period")
+                return
+            invoice_id = picked
+        InvoiceDetailWindow(self, self.invoice_service, invoice_id=invoice_id)
