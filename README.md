@@ -55,4 +55,4 @@ Layers follow the TypeScript branch design:
 
 - SQLite file is auto-created as `costume_rental.db`.
 - Database schema and seed data are initialized automatically on first run.
-- The original TypeScript code is kept in `src/` as the reference implementation.
+- This branch contains only the Python implementation.
