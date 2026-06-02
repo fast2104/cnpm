@@ -1,59 +1,51 @@
-# Costume Rental Management - Statistics of Costumes
+# Costume Rental Management - Java
 
-Ứng dụng web TypeScript triển khai hệ thống **Costume Rental Management** theo hướng mở rộng từ báo cáo thiết kế ban đầu. Giao diện vẫn giữ kiểu tối giản của mockup: màn hình trắng, thanh tiêu đề tím, bảng dữ liệu đơn giản và các form quản lý trực tiếp.
+Ung dung quan ly cua hang cho thue trang phuc viet bang Java OOP.
 
-## Chạy ứng dụng
+## Cong nghe
 
-Yêu cầu Node.js và cài phụ thuộc dự án một lần:
+- Java
+- Java Swing cho giao dien desktop
+- OOP tach lop theo `model`, `dao`, `data`, `ui`
+- Test runner tu viet, khong can Maven/JUnit
 
-```powershell
-npm.cmd install
+## Cau truc
+
+- `src/main/java/com/costumerental/model`: cac lop entity nhu `User`, `Customer`, `Costume`, `Renting`, `Returning`, `Bill`
+- `src/main/java/com/costumerental/dao`: cac lop xu ly nghiep vu theo module
+- `src/main/java/com/costumerental/data`: du lieu mau
+- `src/main/java/com/costumerental/ui`: giao dien Swing
+- `src/test/java/com/costumerental/test/ModuleTestRunner.java`: test tung module
+
+## Chay app
+
+```bat
+run.bat
 ```
 
-```powershell
-npm.cmd start
-```
-
-Mở `http://localhost:3000` và đăng nhập:
+Dang nhap:
 
 ```text
-Account:  Storemanager
+Account: Storemanager
 Password: manager
 ```
 
-Để chạy kiểm thử nghiệp vụ:
+## Chay test
 
-```powershell
-npm.cmd test
+```bat
+test.bat
 ```
 
-Để chỉ kiểm tra kiểu dữ liệu TypeScript:
+Test runner hien co cac module:
 
-```powershell
-npm.cmd run typecheck
-```
+- login
+- customer
+- costume
+- renting
+- returning
+- bill
+- statistic
 
-## Luồng chức năng
+## Ghi chu
 
-1. Đăng nhập tài khoản store manager.
-2. Vào `Customer management` để thêm và xem khách hàng.
-3. Vào `Login management` để thêm và xem tài khoản đăng nhập.
-4. Vào `Costume management` để thêm và xem trang phục.
-5. Vào `Rent costume` để lập phiếu thuê cho một khách hàng và trang phục.
-6. Vào `Return costume` để trả trang phục, ghi tình trạng, phí đền bù và tự tạo hóa đơn.
-7. Vào `Statistics of costumes` để xem thống kê thuê, sắp xếp và xem chi tiết hóa đơn như module ban đầu.
-
-## Thiết kế OOP
-
-- `src/models/Entities.ts`: entity `User`, `Costume`, `CostumeStat`, `Customer`, `Renting`, `Returning`, `RentedCostume`, `ReturnCostume`, `Collateral`, `Condition`, `Bill`.
-- `src/dao`: các DAO cho đăng nhập, khách hàng, trang phục, thuê, trả, hóa đơn và thống kê.
-- `src/views`: mỗi màn hình là một lớp view riêng, gồm login, home, quản lý khách, quản lý tài khoản, quản lý trang phục, thuê, trả, thống kê, danh sách hóa đơn và chi tiết hóa đơn.
-- `src/Application.ts`: controller điều hướng và kết nối DAO với các view.
-- `src/data/SeedData.ts`: dữ liệu bảng mẫu trong test plan, tạo thành object graph thay cho cơ sở dữ liệu ngoài.
-- `server.ts`: server tĩnh TypeScript; lệnh chạy sẽ biên dịch nguồn vào `dist/` trước khi mở app.
-
-Ảnh mockup được trích từ file báo cáo và lưu tại `docs/reference/interface-design.png` để đối chiếu khi xây dựng giao diện.
-
-## Ghi chú dữ liệu
-
-Báo cáo ghi không nhất quán tổng tiền của `AV003`: bảng dữ liệu gốc có 5 lượt thuê với giá `320,000`, tương ứng `1,600,000`, trong khi một dòng expected result ghi `1,800,000`. Ứng dụng tính tổng từ các bản ghi thuê, nên hiển thị `1,600,000`.
+Project nay da duoc chuyen sang Java. Thu muc `src` hien la Java theo cau truc `src/main/java` va `src/test/java`, khong con la TypeScript.
