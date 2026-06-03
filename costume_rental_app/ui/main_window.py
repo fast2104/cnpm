@@ -39,7 +39,9 @@ class MainWindow(ttk.Frame):
 
         customer_tab = CustomerTab(notebook, customer_service)
         costume_tab = CostumeTab(notebook, costume_service)
-        rental_tab = RentalTab(notebook, rental_service, customer_dao, costume_dao, current_user)
+        rental_tab = RentalTab(
+            notebook, rental_service, customer_dao, costume_dao, current_user
+        )
         return_tab = ReturnTab(notebook, return_service, rental_service, current_user)
         statistic_tab = StatisticTab(notebook, statistic_service, invoice_service)
 
@@ -48,3 +50,12 @@ class MainWindow(ttk.Frame):
         notebook.add(rental_tab, text="Rentals")
         notebook.add(return_tab, text="Returns / Invoices")
         notebook.add(statistic_tab, text="Statistics")
+
+        def refresh_selected_tab(_event: tk.Event) -> None:
+            selected_tab = notebook.select()
+            if selected_tab == str(rental_tab):
+                rental_tab.refresh()
+            elif selected_tab == str(return_tab):
+                return_tab.refresh()
+
+        notebook.bind("<<NotebookTabChanged>>", refresh_selected_tab)
